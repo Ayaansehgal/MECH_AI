@@ -1,0 +1,87 @@
+# ─── Python / Backend ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+env/
+venv/
+.venv/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+.env
+.env.*
+!.env.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# ML model files (large binaries – store on Drive/S3)
+*.pkl
+*.joblib
+*.h5
+*.hdf5
+*.pt
+*.pth
+models/
+!models/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# Testing / Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ─── Node / Frontend ────────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+.vite/
+
+# npm / yarn / pnpm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# ─── IDE / OS ───────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Docker ─────────────────────────────────────────────────────────
+.dockerignore
+
+# ─── Jupyter / Colab ────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.nbconvert/
+
+# ─── Misc ───────────────────────────────────────────────────────────
+*.bak
+*.tmp
+*.orig

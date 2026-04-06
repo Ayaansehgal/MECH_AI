@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* Global Cleanups & Overrides */
+body {
+  @apply bg-slate-50 text-slate-800;
+}
+
+/* Scrollbar Polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-300;
+}
+
+/* Sidebar Active State Polish */
+.sidebar-link-active {
+  @apply bg-violet-50 text-violet-700 border-r-2 border-violet-600;
+}
+
+/* Table Row Hover Animation */
+tr {
+  transition: background-color 0.15s ease;
+}
