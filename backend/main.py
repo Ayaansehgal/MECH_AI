@@ -48,7 +48,7 @@ app.add_middleware(
 app.include_router(auth_router)
 
 app.include_router(dashboard_router, tags=["Dashboard"], dependencies=[Depends(get_current_active_user)])
-app.include_router(inference_router, tags=["Prediction"])          # ← no auth: open for demo
+app.include_router(inference_router, tags=["Prediction"])          # <- no auth: open for demo
 app.include_router(explain_router, tags=["Explainability"], dependencies=[Depends(get_current_active_user)])
 app.include_router(supply_router, tags=["Resource Planning"], dependencies=[Depends(get_current_active_user)])
 

@@ -14,7 +14,7 @@ export default function WhatIfScenario({ currentParams, onUpdate }) {
     return (
         <div className="card col-12" style={{ border: '1px solid var(--primary)', background: '#f0f9ff' }}>
             <div className="header">
-                <h2 className="title" style={{ fontSize: '1.25rem', color: 'var(--primary-dark)' }}>⚡ What-If Scenario Planner</h2>
+                <h2 className="title" style={{ fontSize: '1.25rem', color: 'var(--primary-dark)' }}> What-If Scenario Planner</h2>
             </div>
 
             <div className="grid">
@@ -32,7 +32,7 @@ export default function WhatIfScenario({ currentParams, onUpdate }) {
                 </div>
 
                 <div className="col-4">
-                    <label className="metric-label">Temperature (°C)</label>
+                    <label className="metric-label">Temperature (C)</label>
                     <input
                         type="range"
                         name="temperature_c"
@@ -41,7 +41,7 @@ export default function WhatIfScenario({ currentParams, onUpdate }) {
                         value={params.temperature_c}
                         onChange={handleChange}
                     />
-                    <div style={{ textAlign: 'right', fontWeight: 'bold' }}>{params.temperature_c}°C</div>
+                    <div style={{ textAlign: 'right', fontWeight: 'bold' }}>{params.temperature_c}C</div>
                 </div>
 
                 <div className="col-4">

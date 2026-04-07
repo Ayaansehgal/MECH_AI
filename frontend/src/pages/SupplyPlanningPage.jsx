@@ -9,7 +9,7 @@ import PageHeader from '../components/common/PageHeader';
 const HOSPITAL_KEY = 'hospital_readiness_profile';
 const SUPPLY_KEY = 'supply_tracker_data';
 
-// Supply catalogue — links to hospital readiness fields
+// Supply catalogue -- links to hospital readiness fields
 const SUPPLY_CATALOG = [
     { id: 'ivFluids', label: 'IV Fluid Bags', unit: 'units', icon: Droplets, minTarget: 200, color: '#0ea5e9', disease: 'Dengue/Cholera', critical: true },
     { id: 'oralRehydration', label: 'ORS Packets', unit: 'pkts', icon: Droplets, minTarget: 100, color: '#22d3ee', disease: 'Cholera/Typhoid', critical: false },
@@ -50,7 +50,7 @@ function getStatus(current, min) {
 export default function SupplyPlanningPage() {
     const [profile, setProfile] = useState(null);
     const [supplies, setSupplies] = useState(null);
-    const [adjusting, setAdjusting] = useState({});   // id → delta string
+    const [adjusting, setAdjusting] = useState({});   // id -> delta string
     const [toast, setToast] = useState(null);
     const [historyOpen, setHistoryOpen] = useState(null);
     const [scenario, setScenario] = useState('High');
@@ -78,7 +78,7 @@ export default function SupplyPlanningPage() {
                     current: newQty,
                     lastUpdated: new Date().toISOString(),
                     history: [
-                        { date: new Date().toLocaleDateString('en-IN'), qty: newQty, note: `${delta > 0 ? '+' : ''}${delta} — ${note}` },
+                        { date: new Date().toLocaleDateString('en-IN'), qty: newQty, note: `${delta > 0 ? '+' : ''}${delta} -- ${note}` },
                         ...(item.history || []).slice(0, 9),
                     ],
                 }
@@ -97,7 +97,7 @@ export default function SupplyPlanningPage() {
             return updated;
         });
         const item = SUPPLY_CATALOG.find(s => s.id === id);
-        showToast(supplies[id].notified ? `Reorder alert cleared for ${item?.label}` : `🔔 Reorder alert set for ${item?.label}`, supplies[id].notified ? 'info' : 'success');
+        showToast(supplies[id].notified ? `Reorder alert cleared for ${item?.label}` : ` Reorder alert set for ${item?.label}`, supplies[id].notified ? 'info' : 'success');
     };
 
     // Forecast how much is needed based on scenario
@@ -106,7 +106,7 @@ export default function SupplyPlanningPage() {
         return Math.round(item.minTarget * mult);
     };
 
-    if (!supplies) return <div className="p-12 text-center text-slate-500">Loading supply data…</div>;
+    if (!supplies) return <div className="p-12 text-center text-slate-500">Loading supply data...</div>;
 
     const criticalCount = SUPPLY_CATALOG.filter(s => getStatus(supplies[s.id]?.current || 0, s.minTarget).label === 'Critical').length;
     const lowCount = SUPPLY_CATALOG.filter(s => getStatus(supplies[s.id]?.current || 0, s.minTarget).label === 'Low').length;
@@ -116,7 +116,7 @@ export default function SupplyPlanningPage() {
         <div className="max-w-[1600px] mx-auto space-y-6">
             <PageHeader
                 title="Supply Manager"
-                subtitle={profile ? `${profile.hospitalName} — ${profile.location}` : 'Inventory tracking and reorder management'}
+                subtitle={profile ? `${profile.hospitalName} -- ${profile.location}` : 'Inventory tracking and reorder management'}
             />
 
             {/* Toast */}
@@ -164,7 +164,7 @@ export default function SupplyPlanningPage() {
                         {s} Outbreak Risk
                     </button>
                 ))}
-                <span className="text-xs text-slate-500 ml-auto">Multiplier: {scenario === 'High' ? '2.5×' : scenario === 'Medium' ? '1.5×' : '1.0×'} base target</span>
+                <span className="text-xs text-slate-500 ml-auto">Multiplier: {scenario === 'High' ? '2.5' : scenario === 'Medium' ? '1.5' : '1.0'} base target</span>
             </div>
 
             {/* Supply Items */}
@@ -221,7 +221,7 @@ export default function SupplyPlanningPage() {
                                         <input
                                             type="number"
                                             className="w-14 bg-transparent text-center text-sm text-white outline-none py-2"
-                                            placeholder="±qty"
+                                            placeholder="qty"
                                             value={adjVal}
                                             onChange={e => setAdjusting(a => ({ ...a, [item.id]: e.target.value }))}
                                             onKeyDown={e => {
@@ -304,7 +304,7 @@ export default function SupplyPlanningPage() {
                                                         <div key={i} className="flex items-center gap-3 py-2 border-b border-slate-800/60 last:border-0">
                                                             <div className={`w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 text-[10px] font-bold
                                                                 ${isAdd ? 'bg-emerald-900/50 text-emerald-400' : isDel ? 'bg-red-900/50 text-red-400' : 'bg-slate-800 text-slate-400'}`}>
-                                                                {isAdd ? '+' : isDel ? '−' : '●'}
+                                                                {isAdd ? '+' : isDel ? '' : ''}
                                                             </div>
                                                             <div className="flex-1 min-w-0">
                                                                 <div className="flex items-center gap-2">

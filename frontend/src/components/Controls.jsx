@@ -13,7 +13,7 @@ export function RegionSelector({
     return (
         <div className="card">
             <div className="card-header">
-                <h3 className="card-title">📍 Region & Time Period</h3>
+                <h3 className="card-title"> Region & Time Period</h3>
             </div>
 
             <div className="form-group">
@@ -62,7 +62,7 @@ export function ThresholdTuner({ threshold, onThresholdChange }) {
     return (
         <div className="card">
             <div className="card-header">
-                <h3 className="card-title">🎚️ Alert Sensitivity</h3>
+                <h3 className="card-title"> Alert Sensitivity</h3>
                 <span className="card-subtitle">{threshold}th percentile</span>
             </div>
 
@@ -108,7 +108,7 @@ export function TrainingPanel({
     return (
         <div className="card">
             <div className="card-header">
-                <h3 className="card-title">🧠 Model Training</h3>
+                <h3 className="card-title"> Model Training</h3>
             </div>
 
             <div className="form-group">
@@ -137,14 +137,14 @@ export function TrainingPanel({
                         Training...
                     </>
                 ) : (
-                    <>🚀 Train Model</>
+                    <> Train Model</>
                 )}
             </button>
 
             {trainingResult && (
                 <div style={{ marginTop: '16px', padding: '12px', background: 'var(--bg-tertiary)', borderRadius: '8px' }}>
                     <div style={{ fontSize: '0.9rem', color: 'var(--success)', marginBottom: '8px' }}>
-                        ✓ Model trained successfully
+                         Model trained successfully
                     </div>
                     <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
                         <div>Model ID: {trainingResult.model_id}</div>
@@ -197,7 +197,7 @@ export function CSVUpload({ onUpload }) {
     return (
         <div className="card">
             <div className="card-header">
-                <h3 className="card-title">📁 Upload Dataset</h3>
+                <h3 className="card-title"> Upload Dataset</h3>
             </div>
 
             <div
@@ -208,9 +208,9 @@ export function CSVUpload({ onUpload }) {
                 onDrop={handleDrop}
                 onClick={() => document.getElementById('csv-input').click()}
             >
-                <div className="upload-icon">📄</div>
+                <div className="upload-icon"></div>
                 {fileName ? (
-                    <p style={{ color: 'var(--success)' }}>✓ {fileName}</p>
+                    <p style={{ color: 'var(--success)' }}> {fileName}</p>
                 ) : (
                     <>
                         <p style={{ color: 'var(--text-primary)', marginBottom: '4px' }}>

@@ -95,7 +95,7 @@ class SyntheticDataGenerator:
     def _generate_climate(self, n_weeks: int, week_of_year: np.ndarray) -> dict:
         """Generate realistic climate patterns"""
         
-        # Temperature: tropical climate (25-32°C)
+        # Temperature: tropical climate (25-32C)
         temp_base = 28
         temp_amplitude = 4
         temp_c = temp_base + temp_amplitude * np.sin(2 * np.pi * (week_of_year - 12) / 52)
@@ -141,7 +141,7 @@ class SyntheticDataGenerator:
         
         # Add climate influence if available
         if temp is not None:
-            # More cases when temp is optimal (25-30°C)
+            # More cases when temp is optimal (25-30C)
             temp_factor = 1 - np.abs(temp - 27.5) / 10
             temp_factor = np.clip(temp_factor, 0.5, 1.5)
             cases = cases * temp_factor

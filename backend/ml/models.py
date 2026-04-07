@@ -21,7 +21,7 @@ try:
     _SMOTE_AVAILABLE = True
 except ImportError:
     _SMOTE_AVAILABLE = False
-    logger.warning("imbalanced-learn not installed – SMOTE will be skipped. "
+    logger.warning("imbalanced-learn not installed - SMOTE will be skipped. "
                    "Install with: pip install imbalanced-learn")
 
 
@@ -39,7 +39,7 @@ def apply_smote(
     X : array-like of shape (n_samples, n_features)
     y : array-like of shape (n_samples,)
     random_state : int
-    k_neighbors : int  – number of nearest neighbours used to generate synthetic samples
+    k_neighbors : int  - number of nearest neighbours used to generate synthetic samples
 
     Returns
     -------
@@ -61,8 +61,8 @@ def apply_smote(
     X_res, y_res = smote.fit_resample(X, y)
 
     logger.info(
-        f"SMOTE applied: {len(y)} → {len(y_res)} samples "
-        f"(minority: {minority_count} → {int(np.sum(y_res == 1))})"
+        f"SMOTE applied: {len(y)} -> {len(y_res)} samples "
+        f"(minority: {minority_count} -> {int(np.sum(y_res == 1))})"
     )
     return X_res, y_res
 
@@ -241,7 +241,7 @@ class DNNModel(BaseModel):
     Deep Neural Network (Multi-Layer Perceptron) classifier for outbreak prediction.
 
     Uses sklearn's MLPClassifier with:
-      - Configurable hidden layers (default: 256 → 128 → 64 → 32)
+      - Configurable hidden layers (default: 256 -> 128 -> 64 -> 32)
       - ReLU activations
       - Adam optimiser with adaptive learning rate
       - L2 regularisation (alpha) to prevent over-fitting

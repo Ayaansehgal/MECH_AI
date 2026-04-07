@@ -71,7 +71,7 @@ export default function Sidebar() {
                             {user?.full_name || 'User'}
                         </div>
                         <div className="text-xs text-slate-500 truncate">
-                            {user?.role || 'Staff'} • {user?.hospital?.name || 'Hospital'}
+                            {user?.role || 'Staff'} * {user?.hospital?.name || 'Hospital'}
                         </div>
                     </div>
                 </div>

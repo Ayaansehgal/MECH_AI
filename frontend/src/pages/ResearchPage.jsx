@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ExternalLink, BookOpen, Database, Code, FileText, Download, ChevronRight } from 'lucide-react';
 
 const datasets = [
-    { name: 'NVBDCP Dengue Dataset', file: 'nvbdcp_dengue_india_2014_2023.csv', rows: '2,500', features: 17, source: 'NVBDCP Annual Reports 2014–2023', disease: 'Dengue', color: 'violet' },
+    { name: 'NVBDCP Dengue Dataset', file: 'nvbdcp_dengue_india_2014_2023.csv', rows: '2,500', features: 17, source: 'NVBDCP Annual Reports 2014-2023', disease: 'Dengue', color: 'violet' },
     { name: 'NVBDCP Malaria Dataset', file: 'nvbdcp_malaria_india_2014_2023.csv', rows: '2,500', features: 18, source: 'NVBDCP + ICMR + NFHS-5', disease: 'Malaria', color: 'red' },
     { name: 'IDSP Cholera Dataset', file: 'idsp_cholera_india_2014_2023.csv', rows: '2,500', features: 18, source: 'IDSP Weekly Alerts + NFHS-5', disease: 'Cholera', color: 'sky' },
     { name: 'IDSP Typhoid Dataset', file: 'idsp_typhoid_india_2014_2023.csv', rows: '2,500', features: 16, source: 'IDSP + ICMR-AMR + FSSAI', disease: 'Typhoid', color: 'amber' },
@@ -14,11 +14,11 @@ const notebooks = [
     { num: '02', title: 'Malaria Model Training', desc: 'Vector biology features, LLIN coverage, tribal area indicators, 3 models', tag: 'Training' },
     { num: '03', title: 'Cholera Model Training', desc: 'WASH sanitation metrics, Vibrio detection, flood index, 3 models', tag: 'Training' },
     { num: '04', title: 'Typhoid Model Training', desc: 'E.coli counts, AMR rates, vaccination coverage, FSSAI food safety, 3 models', tag: 'Training' },
-    { num: '05', title: 'All Models — Testing & Evaluation', desc: 'Unified testing: 12 models, confusion matrices, ROC/PR curves, SHAP, master comparison table', tag: 'Testing' },
+    { num: '05', title: 'All Models -- Testing & Evaluation', desc: 'Unified testing: 12 models, confusion matrices, ROC/PR curves, SHAP, master comparison table', tag: 'Testing' },
 ];
 
 const methodology = [
-    { step: '1', title: 'Dataset Compilation', desc: 'State-wise epidemiological data collected from NVBDCP, IDSP, ICMR, IMD, NFHS-5, and Census 2011 for 20 major Indian states (2014–2023).' },
+    { step: '1', title: 'Dataset Compilation', desc: 'State-wise epidemiological data collected from NVBDCP, IDSP, ICMR, IMD, NFHS-5, and Census 2011 for 20 major Indian states (2014-2023).' },
     { step: '2', title: 'Feature Engineering', desc: 'Multi-domain features: Climate (rainfall, temperature, NDVI), Vector Biology (larval index, elevation), Healthcare (bed coverage, vaccination), and Socioeconomic (poverty index, WASH scores).' },
     { step: '3', title: 'Preprocessing Pipeline', desc: 'Median imputation for missing values (field surveillance gaps), IQR-based outlier clipping, SMOTE for class imbalance, cyclical encoding for month, StandardScaler normalization.' },
     { step: '4', title: 'Model Training', desc: '3 models per disease (Logistic Regression, Random Forest, XGBoost) with 5-fold GridSearchCV. Evaluated on: Accuracy, Precision, Recall, F1, AUC-ROC.' },
@@ -78,7 +78,7 @@ const ResearchPage = () => {
                             Results demonstrate that ensemble methods (Random Forest, XGBoost) consistently outperform
                             Logistic Regression across all four diseases, achieving AUC-ROC scores above 0.85. SHAP analysis
                             reveals that vector/pathogen-specific features are the strongest predictors, followed by
-                            socioeconomic indicators — emphasizing that weather features alone are insufficient for accurate
+                            socioeconomic indicators -- emphasizing that weather features alone are insufficient for accurate
                             outbreak prediction.
                         </p>
                     </div>
@@ -118,8 +118,8 @@ const ResearchPage = () => {
                                 <h3 className="font-semibold text-white mb-1">{ds.name}</h3>
                                 <p className="text-xs text-slate-500 mb-3">{ds.source}</p>
                                 <div className="flex gap-4 text-xs text-slate-400">
-                                    <span>📄 {ds.rows} records</span>
-                                    <span>🔢 {ds.features} features</span>
+                                    <span> {ds.rows} records</span>
+                                    <span> {ds.features} features</span>
                                 </div>
                                 <div className="mt-3 pt-3 border-t border-slate-800 text-xs text-slate-500 font-mono">{ds.file}</div>
                             </div>
@@ -150,11 +150,11 @@ const ResearchPage = () => {
                         ))}
                     </div>
                     <div className="mt-4 p-4 bg-slate-900 border border-slate-800 rounded-xl text-sm text-slate-400">
-                        💡 <strong className="text-slate-300">To run:</strong> Upload any notebook to{' '}
+                         <strong className="text-slate-300">To run:</strong> Upload any notebook to{' '}
                         <a href="https://colab.research.google.com" target="_blank" rel="noreferrer" className="text-violet-400 hover:underline">
                             Google Colab
                         </a>{' '}
-                        → Runtime → Run all. No setup needed — all dependencies install automatically.
+                        -> Runtime -> Run all. No setup needed -- all dependencies install automatically.
                     </div>
                 </section>
 
@@ -164,12 +164,12 @@ const ResearchPage = () => {
                     <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3 text-sm text-slate-400">
                         {[
                             'NVBDCP (2023). Annual Report on Vector Borne Diseases. Ministry of Health & Family Welfare, India.',
-                            'IDSP (2023). Integrated Disease Surveillance Programme — Weekly Outbreak Reports. MoHFW, India.',
-                            'ICMR (2022). AMR Surveillance Network Report — Antibiotic Resistance in S. Typhi. New Delhi.',
+                            'IDSP (2023). Integrated Disease Surveillance Programme -- Weekly Outbreak Reports. MoHFW, India.',
+                            'ICMR (2022). AMR Surveillance Network Report -- Antibiotic Resistance in S. Typhi. New Delhi.',
                             'NFHS-5 (2021). National Family Health Survey 2019-21. International Institute for Population Sciences.',
                             'IMD (2023). India Monsoon Rainfall & Temperature Datasets. India Meteorological Department.',
                             'Census of India (2011). Population Density & Urban-Rural Classification. Office of the Registrar General.',
-                            'FSSAI (2022). Food Safety Compliance Index — Annual Report. Food Safety & Standards Authority of India.',
+                            'FSSAI (2022). Food Safety Compliance Index -- Annual Report. Food Safety & Standards Authority of India.',
                         ].map((ref, i) => (
                             <div key={i} className="flex gap-3">
                                 <span className="text-violet-500 flex-shrink-0">[{i + 1}]</span>

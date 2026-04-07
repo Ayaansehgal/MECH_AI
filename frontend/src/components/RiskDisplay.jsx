@@ -74,9 +74,9 @@ export function AlertBadge({ level = 'LOW' }) {
     const className = `alert-badge alert-${level.toLowerCase()}`;
 
     const labels = {
-        LOW: '✓ Low Risk',
-        MEDIUM: '⚠ Medium Risk',
-        HIGH: '⚠ High Risk'
+        LOW: ' Low Risk',
+        MEDIUM: ' Medium Risk',
+        HIGH: ' High Risk'
     };
 
     return (
@@ -100,7 +100,7 @@ export function StatCard({ title, value, change, changeText, icon }) {
                     <div className="stat-value">{value}</div>
                     {changeText && (
                         <div className={`stat-change ${isPositive ? 'positive' : 'negative'}`}>
-                            {isPositive ? '↑' : '↓'} {changeText}
+                            {isPositive ? '^' : 'v'} {changeText}
                         </div>
                     )}
                 </div>

@@ -32,7 +32,7 @@ export default function ExplanationPanel({ explanationData }) {
                         fontSize: '0.9rem',
                         fontWeight: '500'
                     }}>
-                        <span style={{ color: 'var(--accent)' }}>⚠️</span>
+                        <span style={{ color: 'var(--accent)' }}></span>
                         {driver}
                     </div>
                 ))}

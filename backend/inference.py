@@ -28,7 +28,7 @@ except Exception:
 
 FEATURES = ['rainfall_mm', 'temperature_c', 'humidity_percent', 'ndvi_index', 'population_density', 'prior_cases']
 
-# City → State mapping (frontend sends city names)
+# City -> State mapping (frontend sends city names)
 CITY_TO_STATE = {
     'Delhi': 'Delhi', 'Noida': 'Uttar Pradesh', 'Lucknow': 'Uttar Pradesh',
     'Patna': 'Bihar', 'Kolkata': 'West Bengal',
@@ -42,7 +42,7 @@ CITY_TO_STATE = {
     'Jaipur': 'Rajasthan',
 }
 
-# Regional population density lookup (people/km²) — state + city level
+# Regional population density lookup (people/km) -- state + city level
 REGION_DENSITY = {
     # States
     'Uttar Pradesh': 828, 'Bihar': 1106, 'West Bengal': 1028, 'Delhi': 11297,
@@ -127,7 +127,7 @@ async def predict_outbreak(request: PredictRequest):
     region_key = request.region
     state_key  = CITY_TO_STATE.get(region_key, region_key)
 
-    # Resolve auto fields — city entries now exist in all tables, so each city gets unique data
+    # Resolve auto fields -- city entries now exist in all tables, so each city gets unique data
     ndvi     = request.ndvi_index        if request.ndvi_index >= 0        else REGION_NDVI.get(region_key, REGION_NDVI.get(state_key, 0.35))
     pop_dens = request.population_density if request.population_density >= 0 else REGION_DENSITY.get(region_key, REGION_DENSITY.get(state_key, 3000))
     prior    = request.prior_cases       if request.prior_cases >= 0       else PRIOR_CASES.get(disease, {}).get(region_key, PRIOR_CASES.get(disease, {}).get(state_key, 15))

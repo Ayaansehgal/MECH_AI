@@ -47,8 +47,8 @@ export default function CalendarWidget() {
             <div className="calendar-header">
                 <h3>{monthNames[currentMonth]} {currentYear}</h3>
                 <div className="calendar-nav">
-                    <button onClick={prevMonth}>‹</button>
-                    <button onClick={nextMonth}>›</button>
+                    <button onClick={prevMonth}></button>
+                    <button onClick={nextMonth}></button>
                 </div>
             </div>
 

@@ -5,7 +5,7 @@ import PageHeader from '../components/common/PageHeader';
 import KpiCard from '../components/common/KpiCard';
 import RiskBadge from '../components/common/RiskBadge';
 
-const DISEASE_ICONS = { Dengue: '🦟', Malaria: '🦟', Cholera: '💧', Typhoid: '🌡️' };
+const DISEASE_ICONS = { Dengue: '', Malaria: '', Cholera: '', Typhoid: '' };
 const DISEASE_COLORS = {
     Dengue: { bg: 'bg-violet-900/30', border: 'border-violet-700/50', text: 'text-violet-300' },
     Malaria: { bg: 'bg-red-900/30', border: 'border-red-700/50', text: 'text-red-300' },
@@ -131,12 +131,12 @@ export default function AlertsPage() {
                                 <div key={alert.id}
                                     className={`p-5 flex flex-col md:flex-row gap-4 hover:bg-slate-800/40 transition-colors ${alert.acknowledged ? 'opacity-50' : ''}`}>
 
-                                    {/* Left — severity icon */}
+                                    {/* Left -- severity icon */}
                                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border ${severityStyle(alert.severity)}`}>
                                         <AlertTriangle size={18} />
                                     </div>
 
-                                    {/* Middle — content */}
+                                    {/* Middle -- content */}
                                     <div className="flex-1 min-w-0">
                                         <div className="flex flex-wrap items-center gap-2 mb-1">
                                             <h4 className="text-sm font-bold text-white">{alert.message}</h4>
@@ -153,14 +153,14 @@ export default function AlertsPage() {
                                         </div>
                                         <div className="flex items-center gap-3 text-xs text-slate-500">
                                             <span className="font-medium text-slate-400">{alert.stateLabel || alert.region}</span>
-                                            <span>·</span>
+                                            <span></span>
                                             <span>{alert.type}</span>
-                                            <span>·</span>
+                                            <span></span>
                                             <span>{alert.date}</span>
                                         </div>
                                     </div>
 
-                                    {/* Right — action */}
+                                    {/* Right -- action */}
                                     {!alert.acknowledged && (
                                         <button
                                             onClick={() => handleAcknowledge(alert.id)}

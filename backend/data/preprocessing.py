@@ -191,7 +191,7 @@ class ClimateEnricher:
             df['week_of_year'] = df['date_start'].dt.isocalendar().week
         
         if 'week_of_year' in df.columns:
-            # Temperature: tropical pattern (24-32°C, peaks in summer)
+            # Temperature: tropical pattern (24-32C, peaks in summer)
             base_temp = 28
             df['temp_c'] = base_temp + 4 * np.sin(2 * np.pi * (df['week_of_year'] - 12) / 52)
             df['temp_c'] += np.random.normal(0, 1.5, len(df))

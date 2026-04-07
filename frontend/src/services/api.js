@@ -18,19 +18,19 @@ api.interceptors.request.use((config) => {
 });
 
 
-// ─── Prediction ───
+//  Prediction 
 export async function fetchPrediction(params) {
     const { data } = await api.post('/predict', params);
     return data;
 }
 
-// ─── Explanation ───
+//  Explanation 
 export async function fetchExplanation(params) {
     const { data } = await api.post('/explain', params);
     return data;
 }
 
-// ─── Supply Forecast ───
+//  Supply Forecast 
 export async function fetchSupplyForecast(riskCategory, capacity = 200) {
     const { data } = await api.get('/supply-forecast', {
         params: { risk_category: riskCategory, hospital_capacity: capacity },
@@ -38,37 +38,37 @@ export async function fetchSupplyForecast(riskCategory, capacity = 200) {
     return data;
 }
 
-// ─── Trends ───
+//  Trends 
 export async function fetchTrends() {
     const { data } = await api.get('/trends');
     return data;
 }
 
-// ─── Alerts ───
+//  Alerts 
 export async function fetchAlerts() {
     const { data } = await api.get('/alerts');
     return data;
 }
 
-// ─── Regional Risk ───
+//  Regional Risk 
 export async function fetchRegionalRisk() {
     const { data } = await api.get('/regional-risk');
     return data;
 }
 
-// ─── Reports ───
+//  Reports 
 export async function fetchReports() {
     const { data } = await api.get('/reports');
     return data;
 }
 
-// ─── Hospital Readiness ───
+//  Hospital Readiness 
 export async function fetchHospitalReadiness() {
     const { data } = await api.get('/hospital-readiness');
     return data;
 }
 
-// ─── Helper ───
+//  Helper 
 export function getRiskColor(category) {
     switch (category?.toLowerCase()) {
         case 'high': return '#dc2626';

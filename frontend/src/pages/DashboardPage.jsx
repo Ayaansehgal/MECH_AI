@@ -17,8 +17,8 @@ import RiskBadge from '../components/common/RiskBadge';
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
 const DISEASE_META = [
-    { key: 'dengue', label: 'Dengue', icon: '🦟', color: '#7c3aed', bg: 'from-violet-500 to-purple-600', type: 'Vector-borne', peak: 'Jun–Oct' },
-    { key: 'malaria', label: 'Malaria', icon: '🦟', color: '#dc2626', bg: 'from-red-500 to-rose-600', type: 'Vector-borne', peak: 'Jul–Sep' },
+    { key: 'dengue', label: 'Dengue', icon: '', color: '#7c3aed', bg: 'from-violet-500 to-purple-600', type: 'Vector-borne', peak: 'Jun-Oct' },
+    { key: 'malaria', label: 'Malaria', icon: '', color: '#dc2626', bg: 'from-red-500 to-rose-600', type: 'Vector-borne', peak: 'Jul-Sep' },
 ];
 
 // Simulated real-time disease risk scores per region
@@ -153,7 +153,7 @@ export default function DashboardPage() {
                                 </div>
                                 <div className="text-2xl font-bold text-white mb-0.5">{risk.score}%</div>
                                 <div className="text-sm font-medium text-slate-300">{d.label}</div>
-                                <div className="text-xs text-slate-500 mt-1">{d.type} · Peak: {d.peak}</div>
+                                <div className="text-xs text-slate-500 mt-1">{d.type}  Peak: {d.peak}</div>
                                 <div className="mt-3 h-1 bg-slate-800 rounded-full overflow-hidden">
                                     <div className="h-full rounded-full transition-all" style={{ width: `${risk.score}%`, background: d.color }} />
                                 </div>
@@ -168,7 +168,7 @@ export default function DashboardPage() {
                 <div className="lg:col-span-8">
                     <ChartCard
                         title="Risk Trend Analysis"
-                        subtitle={`12-week projection — click a disease card above to highlight`}
+                        subtitle={`12-week projection -- click a disease card above to highlight`}
                         loading={loading}
                     >
                         <div className="relative h-full w-full min-h-[300px]">

@@ -41,7 +41,7 @@ async def explain_risk(request: ExplainRequest):
     
     if request.temperature_c > 29:
         explanation_parts.append("Elevated temperatures are accelerating the mosquito breeding cycle.")
-        drivers.append("Temperature > 29°C")
+        drivers.append("Temperature > 29C")
         
     if request.prior_cases > 20:
         explanation_parts.append("There is a noticeable upward trend in reported dengue cases in the vicinity.")

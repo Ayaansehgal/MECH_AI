@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 const AuthContext = createContext();
 export const useAuth = () => useContext(AuthContext);
 
-// ── Local user store (no backend needed) ──────────────────────
+//  Local user store (no backend needed) 
 const USERS_KEY = 'outbreak_sentinel_users';
 const TOKEN_KEY = 'outbreak_sentinel_token';
 const USER_KEY = 'outbreak_sentinel_user';

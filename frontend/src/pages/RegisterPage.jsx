@@ -122,7 +122,7 @@ const RegisterPage = () => {
                                             type="password"
                                             required
                                             className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
-                                            placeholder="••••••••"
+                                            placeholder="********"
                                             onChange={handleChange}
                                         />
                                     </div>

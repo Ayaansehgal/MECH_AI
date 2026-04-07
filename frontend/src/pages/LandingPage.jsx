@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import { Activity, Shield, BarChart3, ArrowRight, Database, BookOpen, Cpu, TrendingUp } from 'lucide-react';
 
 const diseases = [
-    { name: 'Dengue', icon: '🦟', color: 'from-violet-500 to-purple-600', risk: 'Vector-borne', features: '17 features', models: 'RF, XGBoost, LR', region: 'Delhi, Maharashtra, Tamil Nadu' },
-    { name: 'Malaria', icon: '🦟', color: 'from-red-500 to-rose-600', risk: 'Vector-borne', features: '18 features', models: 'RF, XGBoost, LR', region: 'Odisha, Jharkhand, Assam' },
-    { name: 'Cholera', icon: '💧', color: 'from-sky-500 to-blue-600', risk: 'Waterborne', features: '18 features', models: 'RF, XGBoost, LR', region: 'West Bengal, Bihar, Odisha' },
-    { name: 'Typhoid', icon: '🌡️', color: 'from-amber-500 to-orange-600', risk: 'Foodborne', features: '16 features', models: 'RF, XGBoost, LR', region: 'UP, Bihar, Delhi' },
+    { name: 'Dengue', icon: '', color: 'from-violet-500 to-purple-600', risk: 'Vector-borne', features: '17 features', models: 'RF, XGBoost, LR', region: 'Delhi, Maharashtra, Tamil Nadu' },
+    { name: 'Malaria', icon: '', color: 'from-red-500 to-rose-600', risk: 'Vector-borne', features: '18 features', models: 'RF, XGBoost, LR', region: 'Odisha, Jharkhand, Assam' },
+    { name: 'Cholera', icon: '', color: 'from-sky-500 to-blue-600', risk: 'Waterborne', features: '18 features', models: 'RF, XGBoost, LR', region: 'West Bengal, Bihar, Odisha' },
+    { name: 'Typhoid', icon: '', color: 'from-amber-500 to-orange-600', risk: 'Foodborne', features: '16 features', models: 'RF, XGBoost, LR', region: 'UP, Bihar, Delhi' },
 ];
 
 const stats = [
@@ -20,7 +20,7 @@ const dataSources = [
     { name: 'NVBDCP', full: 'National Vector Borne Disease Control Programme', diseases: 'Dengue, Malaria' },
     { name: 'IDSP', full: 'Integrated Disease Surveillance Programme', diseases: 'Cholera, Typhoid' },
     { name: 'ICMR', full: 'Indian Council of Medical Research', diseases: 'Vector & AMR data' },
-    { name: 'NFHS-5', full: 'National Family Health Survey 2019–21', diseases: 'WASH indicators' },
+    { name: 'NFHS-5', full: 'National Family Health Survey 2019-21', diseases: 'WASH indicators' },
     { name: 'IMD', full: 'India Meteorological Department', diseases: 'Climate data' },
     { name: 'Census 2011', full: 'Office of the Registrar General of India', diseases: 'Socioeconomic' },
 ];
@@ -70,7 +70,7 @@ const LandingPage = () => {
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
                             <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-500"></span>
                         </span>
-                        Research Paper — Indian Disease Outbreak Prediction Using AI
+                        Research Paper -- Indian Disease Outbreak Prediction Using AI
                     </div>
 
                     <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
@@ -121,7 +121,7 @@ const LandingPage = () => {
                     <div className="text-center mb-14">
                         <h2 className="text-3xl font-extrabold text-white mb-3">Four Disease Models</h2>
                         <p className="text-slate-400 max-w-xl mx-auto">
-                            Each disease has 3 trained ML models with domain-specific features — climate, vector biology, healthcare, and socioeconomic indicators.
+                            Each disease has 3 trained ML models with domain-specific features -- climate, vector biology, healthcare, and socioeconomic indicators.
                         </p>
                     </div>
                     <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -179,7 +179,7 @@ const LandingPage = () => {
                     </div>
                     <div className="grid md:grid-cols-3 gap-8">
                         {[
-                            { icon: Database, step: '01', title: 'Data Collection', desc: 'Multi-domain data compiled from NVBDCP, IDSP, ICMR, IMD, and Census — covering climate, vector biology, sanitation, healthcare, and socioeconomic features.' },
+                            { icon: Database, step: '01', title: 'Data Collection', desc: 'Multi-domain data compiled from NVBDCP, IDSP, ICMR, IMD, and Census -- covering climate, vector biology, sanitation, healthcare, and socioeconomic features.' },
                             { icon: Cpu, step: '02', title: 'Model Training', desc: '3 models trained per disease (Logistic Regression, Random Forest, XGBoost) with GridSearchCV hyperparameter tuning and SMOTE to handle class imbalance.' },
                             { icon: TrendingUp, step: '03', title: 'Outbreak Prediction', desc: 'Real-time risk scoring with probability estimates, SHAP explainability, and 4-week advance warning for public health authorities.' },
                         ].map((item, i) => (

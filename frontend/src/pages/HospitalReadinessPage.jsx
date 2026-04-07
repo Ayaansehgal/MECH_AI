@@ -8,7 +8,7 @@ import PageHeader from '../components/common/PageHeader';
 
 const STORAGE_KEY = 'hospital_readiness_profile';
 
-// ── Recommendation Engine ──────────────────────────────────────
+//  Recommendation Engine 
 function generateRecommendations(profile) {
     const recs = [];
     const doctors = Number(profile.doctors) || 0;
@@ -17,12 +17,12 @@ function generateRecommendations(profile) {
     const icu = Number(profile.icuBeds) || 0;
 
     if (doctors + nurses < 10) recs.push({ priority: 'high', icon: Users, title: 'Critical Staff Shortage', text: 'Consider emergency recruitment or inter-hospital staff sharing agreements before peak season.' });
-    if (nurses / (doctors || 1) < 3) recs.push({ priority: 'high', icon: Users, title: 'Low Nurse-to-Doctor Ratio', text: 'WHO recommends ≥3 nurses per doctor. Plan surge nursing capacity for monsoon season (Jun–Oct).' });
-    if (icu / (beds || 1) < 0.05) recs.push({ priority: 'high', icon: Heart, title: 'Insufficient ICU Capacity', text: `ICU beds (${icu}) are below 5% of total. Dengue/Malaria patients often need ICU care — convert 10% of general wards.` });
+    if (nurses / (doctors || 1) < 3) recs.push({ priority: 'high', icon: Users, title: 'Low Nurse-to-Doctor Ratio', text: 'WHO recommends 3 nurses per doctor. Plan surge nursing capacity for monsoon season (Jun-Oct).' });
+    if (icu / (beds || 1) < 0.05) recs.push({ priority: 'high', icon: Heart, title: 'Insufficient ICU Capacity', text: `ICU beds (${icu}) are below 5% of total. Dengue/Malaria patients often need ICU care -- convert 10% of general wards.` });
     if (beds < 50) recs.push({ priority: 'medium', icon: BedDouble, title: 'Limited Bed Capacity', text: 'During a High outbreak, arrange overflow agreements with nearby hospitals in advance.' });
-    if (Number(profile.ivFluids) < 200) recs.push({ priority: 'high', icon: Droplets, title: 'IV Fluid Stock Critical', text: `Only ${profile.ivFluids || 0} units in stock. Dengue requires aggressive fluid resuscitation — maintain ≥500 units.` });
+    if (Number(profile.ivFluids) < 200) recs.push({ priority: 'high', icon: Droplets, title: 'IV Fluid Stock Critical', text: `Only ${profile.ivFluids || 0} units in stock. Dengue requires aggressive fluid resuscitation -- maintain 500 units.` });
     if (Number(profile.oralRehydration) < 100) recs.push({ priority: 'medium', icon: Droplets, title: 'ORS Below Threshold', text: `${profile.oralRehydration || 0} packets on hand. Target 200+ for Cholera outbreak response.` });
-    if (Number(profile.mosquitoNets) < 50) recs.push({ priority: 'medium', icon: ShieldAlert, title: 'Ward Mosquito Nets Low', text: `Aedes mosquitoes spread Dengue within wards. Net all beds — current stock: ${profile.mosquitoNets || 0}.` });
+    if (Number(profile.mosquitoNets) < 50) recs.push({ priority: 'medium', icon: ShieldAlert, title: 'Ward Mosquito Nets Low', text: `Aedes mosquitoes spread Dengue within wards. Net all beds -- current stock: ${profile.mosquitoNets || 0}.` });
     if (Number(profile.antibiotics) < 50) recs.push({ priority: 'medium', icon: Syringe, title: 'Antibiotic Reserve Low', text: `Maintain 100+ courses for Typhoid/Cholera surge. Current: ${profile.antibiotics || 0}.` });
     if (Number(profile.bloodTests) < 200) recs.push({ priority: 'low', icon: Stethoscope, title: 'Increase Diagnostic Kits', text: `Target 500+ rapid test kits for peak season testing surge. Current: ${profile.bloodTests || 0}.` });
     recs.push({ priority: 'low', icon: Award, title: 'Pre-Monsoon Readiness Drill', text: 'Run a full outbreak simulation drill before June. Review isolation protocols for all 4 diseases.' });
@@ -46,7 +46,7 @@ function computeScore(p) {
     return { score: pct, level: pct >= 75 ? 'High' : pct >= 50 ? 'Medium' : 'Low', checks };
 }
 
-// ── Setup Form ─────────────────────────────────────────────────
+//  Setup Form 
 function SetupForm({ onSave, initial }) {
     const [step, setStep] = useState(1);
     const [form, setForm] = useState(initial || {
@@ -145,7 +145,7 @@ function SetupForm({ onSave, initial }) {
     );
 }
 
-// ── Radial Score Ring ──────────────────────────────────────────
+//  Radial Score Ring 
 function ScoreRing({ score, level }) {
     const r = 54;
     const circ = 2 * Math.PI * r;
@@ -167,7 +167,7 @@ function ScoreRing({ score, level }) {
     );
 }
 
-// ── Metric Bar ──────────────────────────────────────────────────
+//  Metric Bar 
 function MetricBar({ label, value, target, icon: Icon, unit }) {
     const pct = Math.min(100, Math.round((Number(value) / target) * 100));
     const ok = pct >= 100;
@@ -196,7 +196,7 @@ function MetricBar({ label, value, target, icon: Icon, unit }) {
     );
 }
 
-// ── Dashboard View ─────────────────────────────────────────────
+//  Dashboard View 
 function Dashboard({ profile, onEdit }) {
     const recs = generateRecommendations(profile);
     const { score, level } = computeScore(profile);
@@ -254,7 +254,7 @@ function Dashboard({ profile, onEdit }) {
                         <MapPin size={13} /> {profile.location}
                     </div>
                     <p className={`text-sm font-semibold ${levelText} mb-4`}>
-                        {level === 'High' ? '✅ Your hospital is well-prepared for disease outbreaks.' : level === 'Medium' ? '⚠️ Moderate readiness — address priority gaps before monsoon season.' : '🚨 Critical gaps found — immediate action required.'}
+                        {level === 'High' ? ' Your hospital is well-prepared for disease outbreaks.' : level === 'Medium' ? ' Moderate readiness -- address priority gaps before monsoon season.' : ' Critical gaps found -- immediate action required.'}
                     </p>
                     <div className="flex flex-wrap gap-3 justify-center md:justify-start">
                         <div className="bg-black/20 px-4 py-2 rounded-xl text-center">
@@ -320,7 +320,7 @@ function Dashboard({ profile, onEdit }) {
     );
 }
 
-// ── Main Component ─────────────────────────────────────────────
+//  Main Component 
 export default function HospitalReadinessPage() {
     const [profile, setProfile] = useState(null);
     const [editing, setEditing] = useState(false);
@@ -348,7 +348,7 @@ export default function HospitalReadinessPage() {
                 <div className="py-4">
                     {!editing && (
                         <div className="text-center mb-8">
-                            <div className="w-16 h-16 bg-violet-900/40 border border-violet-700/40 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">🏥</div>
+                            <div className="w-16 h-16 bg-violet-900/40 border border-violet-700/40 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4"></div>
                             <h2 className="text-xl font-bold text-white mb-2">Set Up Your Hospital Profile</h2>
                             <p className="text-slate-400 text-sm max-w-sm mx-auto">Enter current staff, beds, and supply levels to receive a personalised outbreak preparedness report.</p>
                         </div>

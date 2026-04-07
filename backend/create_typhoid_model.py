@@ -24,14 +24,14 @@ try:
     _SMOTE_OK = True
 except ImportError:
     _SMOTE_OK = False
-    print("[WARNING] imbalanced-learn not found – skipping SMOTE. pip install imbalanced-learn")
+    print("[WARNING] imbalanced-learn not found - skipping SMOTE. pip install imbalanced-learn")
 
 FEATURES = [
     "temperature_c", "water_quality_index", "sanitation_score",
     "population_density", "prior_cases", "food_safety_index",
 ]
 
-# ── Synthetic data generation ───────────────────────────────────────────────
+#  Synthetic data generation 
 np.random.seed(21)
 n_samples = 1500
 
@@ -57,7 +57,7 @@ y = (risk_score > 5).astype(int)
 
 print(f"Typhoid dataset: {n_samples} samples  |  outbreak rate before SMOTE: {y.mean():.1%}")
 
-# ── SMOTE ───────────────────────────────────────────────────────────────────
+#  SMOTE 
 X_arr = X.values
 smote_applied = False
 
@@ -70,7 +70,7 @@ else:
     X_res, y_res = X_arr, y.values
 
 
-# ── Helper ───────────────────────────────────────────────────────────────────
+#  Helper 
 def _fit_bundle(clf, X_train, y_train):
     sc = StandardScaler()
     Xs = sc.fit_transform(X_train)
@@ -85,15 +85,15 @@ def _fit_bundle(clf, X_train, y_train):
     return {'model': clf, 'scaler': sc, 'features': FEATURES, 'metrics': metrics}
 
 
-# ── Train Random Forest ──────────────────────────────────────────────────────
+#  Train Random Forest 
 print("\nTraining Random Forest...")
 rf_bundle = _fit_bundle(
     RandomForestClassifier(n_estimators=200, class_weight='balanced', random_state=21, n_jobs=-1),
     X_res, y_res
 )
-print(f"  RF   → Acc={rf_bundle['metrics']['accuracy']}  F1={rf_bundle['metrics']['f1']}  AUC={rf_bundle['metrics']['roc_auc']}")
+print(f"  RF   -> Acc={rf_bundle['metrics']['accuracy']}  F1={rf_bundle['metrics']['f1']}  AUC={rf_bundle['metrics']['roc_auc']}")
 
-# ── Train XGBoost ────────────────────────────────────────────────────────────
+#  Train XGBoost 
 print("Training XGBoost...")
 n_pos = int(np.sum(y_res == 1)); n_neg = len(y_res) - n_pos
 xgb_bundle = _fit_bundle(
@@ -104,9 +104,9 @@ xgb_bundle = _fit_bundle(
     ),
     X_res, y_res
 )
-print(f"  XGB  → Acc={xgb_bundle['metrics']['accuracy']}  F1={xgb_bundle['metrics']['f1']}  AUC={xgb_bundle['metrics']['roc_auc']}")
+print(f"  XGB  -> Acc={xgb_bundle['metrics']['accuracy']}  F1={xgb_bundle['metrics']['f1']}  AUC={xgb_bundle['metrics']['roc_auc']}")
 
-# ── Train DNN ────────────────────────────────────────────────────────────────
+#  Train DNN 
 print("Training DNN (MLP)...")
 dnn_bundle = _fit_bundle(
     MLPClassifier(
@@ -119,9 +119,9 @@ dnn_bundle = _fit_bundle(
     ),
     X_res, y_res
 )
-print(f"  DNN  → Acc={dnn_bundle['metrics']['accuracy']}  F1={dnn_bundle['metrics']['f1']}  AUC={dnn_bundle['metrics']['roc_auc']}")
+print(f"  DNN  -> Acc={dnn_bundle['metrics']['accuracy']}  F1={dnn_bundle['metrics']['f1']}  AUC={dnn_bundle['metrics']['roc_auc']}")
 
-# ── Save ─────────────────────────────────────────────────────────────────────
+#  Save 
 bundle = {
     'random_forest': rf_bundle,
     'xgboost': xgb_bundle,

@@ -8,7 +8,7 @@ export function ExplanationPanel({ explanation, isLoading }) {
         return (
             <div className="card">
                 <div className="card-header">
-                    <h3 className="card-title">🔍 Understanding the Prediction</h3>
+                    <h3 className="card-title"> Understanding the Prediction</h3>
                 </div>
                 <div className="loading-spinner" />
             </div>
@@ -19,7 +19,7 @@ export function ExplanationPanel({ explanation, isLoading }) {
         return (
             <div className="card">
                 <div className="card-header">
-                    <h3 className="card-title">🔍 Understanding the Prediction</h3>
+                    <h3 className="card-title"> Understanding the Prediction</h3>
                 </div>
                 <p style={{ color: 'var(--text-muted)' }}>
                     Make a prediction to see what factors are driving the risk assessment.
@@ -31,7 +31,7 @@ export function ExplanationPanel({ explanation, isLoading }) {
     return (
         <div className="card">
             <div className="card-header">
-                <h3 className="card-title">🔍 Understanding the Prediction</h3>
+                <h3 className="card-title"> Understanding the Prediction</h3>
             </div>
 
             {/* Natural language explanation */}
@@ -43,7 +43,7 @@ export function ExplanationPanel({ explanation, isLoading }) {
                 borderLeft: '4px solid var(--accent-primary)'
             }}>
                 <p style={{ color: 'var(--text-primary)', lineHeight: '1.7' }}>
-                    💡 {explanation.natural_language_explanation}
+                     {explanation.natural_language_explanation}
                 </p>
             </div>
 
@@ -95,7 +95,7 @@ export function AlertHistory({ predictions = [] }) {
         return (
             <div className="card">
                 <div className="card-header">
-                    <h3 className="card-title">🔔 Recent Alerts</h3>
+                    <h3 className="card-title"> Recent Alerts</h3>
                 </div>
                 <p style={{ color: 'var(--text-muted)' }}>
                     No alerts in the current prediction period.
@@ -107,7 +107,7 @@ export function AlertHistory({ predictions = [] }) {
     return (
         <div className="card">
             <div className="card-header">
-                <h3 className="card-title">🔔 Recent Alerts</h3>
+                <h3 className="card-title"> Recent Alerts</h3>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -161,7 +161,7 @@ export function ModelInfo({ modelId, metrics = {} }) {
         return (
             <div className="card">
                 <div className="card-header">
-                    <h3 className="card-title">📊 Model Performance</h3>
+                    <h3 className="card-title"> Model Performance</h3>
                 </div>
                 <p style={{ color: 'var(--text-muted)' }}>
                     Train a model to see performance metrics.
@@ -171,17 +171,17 @@ export function ModelInfo({ modelId, metrics = {} }) {
     }
 
     const metricsList = [
-        { key: 'accuracy', label: 'Accuracy', icon: '🎯' },
-        { key: 'precision', label: 'Precision', icon: '🔬' },
-        { key: 'recall', label: 'Recall', icon: '📈' },
-        { key: 'f1', label: 'F1 Score', icon: '⚖️' },
-        { key: 'roc_auc', label: 'ROC-AUC', icon: '📉' },
+        { key: 'accuracy', label: 'Accuracy', icon: '' },
+        { key: 'precision', label: 'Precision', icon: '' },
+        { key: 'recall', label: 'Recall', icon: '' },
+        { key: 'f1', label: 'F1 Score', icon: '' },
+        { key: 'roc_auc', label: 'ROC-AUC', icon: '' },
     ];
 
     return (
         <div className="card">
             <div className="card-header">
-                <h3 className="card-title">📊 Model Performance</h3>
+                <h3 className="card-title"> Model Performance</h3>
                 <span className="card-subtitle" style={{ fontSize: '0.75rem' }}>
                     {modelId}
                 </span>

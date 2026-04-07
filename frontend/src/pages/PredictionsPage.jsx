@@ -13,8 +13,8 @@ import RiskBadge from '../components/common/RiskBadge';
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
 const DISEASES = [
-    { key: 'dengue', label: 'Dengue', icon: '🦟', color: '#7c3aed' },
-    { key: 'malaria', label: 'Malaria', icon: '🦟', color: '#dc2626' },
+    { key: 'dengue', label: 'Dengue', icon: '', color: '#7c3aed' },
+    { key: 'malaria', label: 'Malaria', icon: '', color: '#dc2626' },
 ];
 
 const MODELS = ['Random Forest Core', 'Auto-Select Best'];
@@ -40,7 +40,7 @@ const REGION_COORDS = {
 
 const ALL_REGIONS = Object.keys(REGION_COORDS);
 
-// ── City × Disease base risk scores (epidemiologically grounded) ──────────────
+//  City  Disease base risk scores (epidemiologically grounded) 
 const CITY_BASE_RISK = {
     dengue: {
         Delhi: 62, Mumbai: 78, Bangalore: 71, Chennai: 82, Kolkata: 69,
@@ -80,7 +80,7 @@ async function fetchLivePrediction(region, disease, leadTime) {
         }
     } catch (e) { console.warn('Weather fetch failed, using fallbacks'); }
 
-    // 3. Weather modifier (±15 pts relative to base)
+    // 3. Weather modifier (15 pts relative to base)
     const weatherBoost =
         ((temp - 28) * 0.8) +           // heat amplifies risk
         ((rain - 50) * 0.05) +          // rainfall raises vector breeding
@@ -91,7 +91,7 @@ async function fetchLivePrediction(region, disease, leadTime) {
     let key_drivers = [];
     let model_used = 'City Risk Model';
 
-    // 4. Try backend — use its score if it responds successfully
+    // 4. Try backend -- use its score if it responds successfully
     try {
         const apiRes = await fetch('http://localhost:8000/predict', {
             method: 'POST',
@@ -113,7 +113,7 @@ async function fetchLivePrediction(region, disease, leadTime) {
             }
             key_drivers = data.contributors || [];
         }
-    } catch (e) { console.warn('Backend offline — using city risk model.'); }
+    } catch (e) { console.warn('Backend offline -- using city risk model.'); }
 
     // Derive key drivers if backend didn't supply them
     if (!key_drivers.length) {
@@ -139,7 +139,7 @@ async function fetchLivePrediction(region, disease, leadTime) {
         lead_time_weeks: leadTime,
         trend: weeks,
         labels: Array.from({ length: 12 }, (_, i) => `Wk ${i + 1}`),
-        explanation: `${region} has a ${category.toLowerCase()} risk baseline for ${disease}. Live weather: ${temp}°C, ${rain.toFixed(0)}mm rain, ${humidity}% humidity.`,
+        explanation: `${region} has a ${category.toLowerCase()} risk baseline for ${disease}. Live weather: ${temp}C, ${rain.toFixed(0)}mm rain, ${humidity}% humidity.`,
         key_drivers,
         weather: { temp, rain },
         model_used,
@@ -214,7 +214,7 @@ export default function PredictionsPage() {
     const chartData = prediction ? {
         labels: prediction.labels,
         datasets: [{
-            label: `${region} — ${activeDis?.label} Risk`,
+            label: `${region} -- ${activeDis?.label} Risk`,
             data: prediction.trend,
             borderColor: activeDis?.color,
             backgroundColor: `${activeDis?.color}18`,
@@ -349,7 +349,7 @@ export default function PredictionsPage() {
                                 <div className="bg-slate-950/50 rounded-lg p-2 flex items-center gap-2">
                                     <Thermometer size={14} className="text-amber-500" />
                                     <div>
-                                        <div className="text-slate-300 text-sm font-bold">{prediction.weather.temp}°C</div>
+                                        <div className="text-slate-300 text-sm font-bold">{prediction.weather.temp}C</div>
                                         <div className="text-[9px] text-slate-500 uppercase">Current Temp</div>
                                     </div>
                                 </div>
@@ -401,7 +401,7 @@ export default function PredictionsPage() {
                     <div className="lg:col-span-8">
                         <ChartCard
                             title={`${activeDis?.label} 12-Week Risk Forecast`}
-                            subtitle={`${region} · ML Pipeline · Real-time inference`}
+                            subtitle={`${region}  ML Pipeline  Real-time inference`}
                             loading={loading}>
                             <div className="relative h-full w-full min-h-[380px]">
                                 {chartData && <Line data={chartData} options={chartOptions} />}

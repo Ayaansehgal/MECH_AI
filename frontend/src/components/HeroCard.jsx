@@ -4,7 +4,7 @@ export default function HeroCard({ onGenerateRisk }) {
     return (
         <div className="hero-card">
             <div className="hero-label">
-                <span>⚕</span> Climate Intelligence
+                <span></span> Climate Intelligence
             </div>
             <h2 className="hero-title">
                 Early Outbreak<br />

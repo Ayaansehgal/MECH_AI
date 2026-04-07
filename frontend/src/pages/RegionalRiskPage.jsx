@@ -229,7 +229,7 @@ export default function RegionalRiskPage() {
 
                             {/* Climate */}
                             <div className="flex gap-3 mt-3 text-xs text-slate-500">
-                                <span className="flex items-center gap-1"><Thermometer size={11} className="text-amber-500/70" />{s.temp}°C</span>
+                                <span className="flex items-center gap-1"><Thermometer size={11} className="text-amber-500/70" />{s.temp}C</span>
                                 <span className="flex items-center gap-1"><Droplets size={11} className="text-sky-400/70" />{s.rainfall}mm</span>
                                 <span className="flex items-center gap-1 ml-auto text-slate-400">
                                     <Activity size={11} className="text-emerald-500/70" /> Live

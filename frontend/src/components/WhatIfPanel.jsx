@@ -30,9 +30,9 @@ export default function WhatIfPanel() {
     return (
         <div className="card" style={{ border: '1px solid var(--primary-light)', background: '#faf5ff' }}>
             <div className="card-header">
-                <span className="card-title">⚡ What-If Scenario</span>
+                <span className="card-title"> What-If Scenario</span>
                 <span className={`badge ${risk > 70 ? 'badge-high' : risk > 40 ? 'badge-medium' : 'badge-low'}`}>
-                    {riskLabel} — {risk}%
+                    {riskLabel} -- {risk}%
                 </span>
             </div>
 
@@ -45,7 +45,7 @@ export default function WhatIfPanel() {
             </div>
 
             <div className="whatif-slider">
-                <label>Temperature (°C) <span>{temperature}°C</span></label>
+                <label>Temperature (C) <span>{temperature}C</span></label>
                 <input
                     type="range" min="15" max="45" value={temperature}
                     onChange={(e) => setTemperature(Number(e.target.value))}

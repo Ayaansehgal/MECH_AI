@@ -30,14 +30,14 @@ export default function RecentPredictions({ predictions }) {
         <div className="card">
             <div className="card-header">
                 <span className="card-title">Recent Predictions</span>
-                <span className="card-link">View All →</span>
+                <span className="card-link">View All -></span>
             </div>
 
             <div className="pred-grid">
                 {data.map((pred) => (
                     <div className="pred-card" key={pred.id}>
                         <div className={`pred-icon ${getIconClass(pred.risk)}`}>
-                            {pred.risk === 'HIGH' ? '🔴' : pred.risk === 'MEDIUM' ? '🟡' : '🟢'}
+                            {pred.risk === 'HIGH' ? '' : pred.risk === 'MEDIUM' ? '' : ''}
                         </div>
                         <div className="pred-info">
                             <h4>{pred.id}</h4>
